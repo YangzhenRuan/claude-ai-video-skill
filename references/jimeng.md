@@ -1,0 +1,24 @@
+# 即梦 (Jimeng / Seedance) in the browser
+
+Seen December 2026; prices and layout change, so always read the page. Most traps (shared free queue, previews instead of originals, sleeping tabs, prices that change after a click) apply to other web video tools too.
+
+- Page: https://jimeng.jianying.com/ai-tool/generate?type=video. Mode 视频生成, model Seedance 2.0 mini, 全能参考, 9:16, 720P. Duration is typed into its box.
+- 12 s cost 0 with 「0积分畅用」 on. The free queue takes one job for the whole account; a pair of stills took 5 to 21 minutes and a 10 s video at least 15. If busy, a notice offers 「消耗 N 积分生成」 (72 for 12 s) for a few seconds: check N, then click it.
+- Upload: 「+」 then 「上传素材」 calls `showOpenFilePicker`. Before clicking it, add a normal `<input type=file multiple>` to the page, fill it with the `file_upload` tool, and replace `showOpenFilePicker` with a function returning handles (`kind`, `name`, `getFile`) for those files. Files become 图片1, 图片2… in order. Fetching from localhost inside the page gets blocked.
+- Prompt: focus the editor, send a paste event with the text, then compare the text length. The editor keeps the last prompt and images, so later versions only need the text replaced.
+- After submitting, confirm the job shows in the conversation. A press that seems to do nothing may not have gone in; check before pressing again so you do not pay twice.
+- Finished clip: click it, then 下载 (saves to ~/Downloads, about 20 MB). Other sessions may share the account.
+- Stills: 图片生成 mode, Seedream 5.5, 4 credits an image (6 at 9:16 2K; two images by default), or 0 in the free queue. Open the ratio panel and read W and H: 9:16 was selected but the size was 1920 × 1080, so two landscape images came out. Clicking another ratio, then 9:16, fixed it.
+- Replacing a prompt: click in the editor, cmd+a, Backspace, then paste. A paste over a scripted selection added to the old text until a 250 ms wait was put between them; `ccPaste` in `scripts/jimeng_page.js` does that. A press while another still is generating may not submit.
+- Video prices on Seedance 2.0 mini, 720P: 30 credits for 5 s, 72 for 12 s. 首尾帧 (first and last frame) is in the 全能参考 menu.
+- Approved stills as video references: 「+」 → 生成历史 → 图片, click them in order; no download or upload needed. Newest is first, and image 2 of a pair sits before image 1. Tiles can stay grey for 10 s; check the thumbnails before submitting.
+- The crossed-out number is not the price. Turn 「0积分畅用」 off, then read the first number (12 s showed 72, crossed out 108).
+- Swapping one thing in a still: put the base still in as 图片1 (用作参考图 under the image), the real product photo as 图片2, and write 「只改一处」 plus everything that must stay. Everything else came out the same five times in a row.
+- The duration box keeps an older value, so read it and the price right before submitting.
+- 「+」 sometimes needs a second click, and 「0积分畅用」 can switch itself off. After either, look before you press submit.
+- 全能参考 follows a still loosely: a product came out about 30% larger than in its still.
+- Downloads say 60 fps but hold 24 real frames a second. Run `fps=24` first, or cut points and overlays drift.
+- If the page goes blank after a reload, click the conversation in the left sidebar; the jobs are still there.
+- Downloading originals: open an image, then 下载 at the top right of the viewer; the up/down arrows step to the previous/next job, the two thumbnails pick image 1 or 2. Chrome silently blocks downloads after about 6 from one tab: open a new tab and carry on. The page's preview `<img>` is only 608 px wide, so never save that instead.
+- Chrome puts the 即梦 tab to sleep after a few minutes (zero size, clicks lost). Open a new tab, navigate, and use 「重新编辑」 on the job to get its prompt and images back.
+- The free queue is shared with every other session on the account: 「无限生成最多同时支持1个任务」 means wait and retry, not pay. 「0积分畅用」 can vanish for a while and come back; a "积分消耗过快" promo may pop up — close it.

@@ -1,0 +1,8 @@
+{
+  "name": "Acme Bakery",
+  "url": "acme.example",
+  "logo": "assets/logo.png",
+  "endcard": { "background": "#ffffff", "text": "#222222" },
+  "fonts": { "serif": "assets/fonts/heading.woff2", "sans": "assets/fonts/body.woff2", "sans_weight": 650 },
+  "lid_print": "assets/lid-print.png"
+}

@@ -1,0 +1,108 @@
+---
+name: ai-video
+description: Make short social videos (TikTok, Reels, YouTube Shorts, 小红书, 抖音) with AI video tools such as Seedance / 即梦, Kling, Veo or Sora, from a reference clip or an idea to a finished, branded file, then run a retro that improves this skill. Use when someone shares a reference video to remake, asks for a product clip, a viral or TikTok-style video, asks to review or 复盘 a finished AI video, or gives feedback on one.
+---
+
+# AI short video: the engineering flow
+
+Goal: an approved clip in the fewest review rounds, the fewest credits and the least waiting. The reviewer should look twice: once at stills, once at the finished clip.
+
+**Start here.** If `brand/brand.json` does not exist next to this file, run onboarding first (`ONBOARDING.md`). Then read, every time:
+- `brand/brand.md`: who reviews and in what language, the audience, brand and text rules, defaults, where clip folders go.
+- `brand/lessons.md`: what went wrong in past clips and why.
+- `brand/formats.md`: past clips and their reusable code (a catalog, not a rulebook).
+- `references/hooks.md`: why viewers stop or scroll; fill its hook card for every clip.
+- `references/jimeng.md`: browser notes for 即梦 / Seedance (similar traps exist in other tools).
+
+## The one principle: AI for life, code for exactness
+AI is good at what must look alive: a person moving, light, a crash, a squeeze. It is bad at exactness: product shapes drift, logos and lettering break, counts change, timing is loose, and every fix costs a new generation and a wait in a queue.
+So split every clip into two layers before making anything:
+- **AI layer**: only what must move or look real. Keep it small: one locked take beats several shots; a plate (the scene with the hand, no products) beats a full scene.
+- **Code layer**: everything that must be exact or may change after feedback: product identity, names, text, logo, cut times, counts, layout, sound, end card. Changes here cost nothing and take seconds.
+The more that sits in the code layer, the cheaper each round. Clips built as plate + code went through many rounds for free; clips that were all AI paid for whole new videos to fix one detail.
+
+## Flow
+### 1. Break the reference down (no generation yet)
+- Contact sheets: `scripts/sheet.sh <video> <out.jpg> [start] [seconds] [fps]`, whole clip at 2 fps, key moments at 5 fps or more. If a link cannot be read, ask for a screen recording.
+- Write a shot list: camera (locked or moving), what moves, what changes per beat, where text sits, timing of each beat, the hook in the first 2 s and the payoff at the end (`hooks.md`).
+- Name the one odd thing the idea hangs on, and keep it odd in your version.
+- Decide per element: AI layer or code layer. Write the split down; it decides the plan. Copy structure, never the reference's people, shots or brand.
+
+### 2. Ask once
+One message, only what is unknown, each with a recommended answer: products, setting, face or no face, packaging, names/captions, credit cap, whether downloads are approved. Defaults come from `brand/brand.md`.
+
+### 3. Lock the look on stills (the cheapest gate)
+- A still costs little and takes minutes; a video costs a queue wait and real credits. Fix person, light, layout, product shape and text placement here. Show one still with the person before making the rest, and no video before the reviewer has seen it.
+- Use real product photos as references. Change one thing at a time: base still as image 1, product photo as image 2, "change only one thing" plus everything that must stay.
+- Products in a lit scene: pasted studio cut-outs look flat and float. Have the tool draw each product into the approved plate's light, then cut it out (`scripts/subject_mask.swift`) and take its shadow as still ÷ plate brightness.
+- Mock the on-screen text on a still; "too small" and "wrong place" get caught for free there.
+
+### 4. Generate, in an order that hides waiting
+- Show the prompt and the hook card; wait for a go unless already given. Spend only inside the credit cap; read the price right before clicking. Never cancel a job you did not start.
+- Free queues often run one job per account, shared with other sessions. Submit the job that blocks the most work first (usually the video, as soon as its plate is approved), and make stills, code and tests while it runs.
+- Download originals early, never page previews. Keep raw files untouched in `dl/`.
+- One bad shot in a good clip: redo only that shot, not the whole clip.
+
+### 5. Build the clip as a script, not by hand
+- One folder per clip (location in `brand/brand.md`): `dl/` raw, `stills/`, `tools/` code, `work/` scratch, `page/` review page, `status.md` log (decisions, the reviewer's words, what is next).
+- One command re-renders the whole clip from raw files plus a few parameters (cut times, names, colours, layout). A feedback round is then a number changed and a re-run. Keep the previous build script when a round changes it.
+- Check the real frame rate first: some tools label downloads 60 fps but hold 24 real frames a second.
+- Work at the video's own size; check one frame (`--still`) before rendering everything.
+
+### 6. Measure, do not eyeball
+Contact sheets show shapes, not timing or energy. Measure:
+- **Timing**: cuts on a tap, press or beat land on the contact frame: `scripts/press_frames.py`, then check on a strip of crops. Sound hits go on the same frame. Cut times picked by eye miss the beat.
+- **Energy**: `scripts/motion.py <reference> <ours>`; the climax must be the most moving moment; no cut may leave the place or repeat an action. A weak hit: `scripts/impact_ramp.py`.
+- **Alignment**: stills and plates from one generation still shift a few pixels; register them (phase correlation) before compositing or differencing.
+- **Loudness**: about -14 LUFS, set by measurement. You cannot hear the clip: say so, and have the reviewer listen.
+
+### 7. Check before the reviewer sees it
+- [ ] Hook starts by about 1 s, reads with the sound off, and the ending answers it
+- [ ] Every product: right count, shape, details, real-size ratio, packaging as agreed
+- [ ] Light: composited things carry the scene's light and their own shadow; nothing floats
+- [ ] Physics: cause and direction of any hit, fall or throw visible in frame; nothing between a flying thing and the lens
+- [ ] Brand name and logo: zoom on every lid, sticker, seal, every 5th frame where it moves; misspelled or broken is a must-fix
+- [ ] Text: brand fonts, large, next to what it names, readable at phone size; the AI wrote none of it
+- [ ] Cuts and sound on measured frames; motion check passed
+- [ ] End card checked at full size
+- [ ] Phone view: look at it about 390 px wide
+- [ ] Whole clip sheet at 2.5 fps, close-ups at 6 fps, ending at full size next to the references
+
+### 8. Show the reviewer
+A private page with the clip in it (local paths are not visible to them), updated in place each round: what works, what is wrong split into must-fix and acceptable, credits used, whether the sound was heard. Send or upload files only when asked.
+
+### 9. Retro, every time (approved, dropped, or results came in)
+1. Entry at the top of `brand/lessons.md` (template there): rounds, credits, time, each round's cause, the earliest step that could have caught it, the reviewer's own words.
+2. Turn each cause into a general rule in this flow: a step, a measurement or a checklist line that applies to any format. Brand-specific rulings go to `brand/brand.md`, format notes to `brand/formats.md`. Rewrite or merge rather than add; delete rules proved wrong; the checklist stays at 10 lines.
+3. A rule needs evidence: one bad result is a note; twice, or the reviewer's direct ruling, makes it a rule. Mark guesses as unverified. A one-clip exception stays with that clip.
+4. Reusable code goes to `scripts/` with a usage line; clip-only code stays in the clip folder with a line in `brand/formats.md`.
+5. Post numbers (3-second hold, completion, shares, visits) go into the entry and `brand/formats.md`; only numbers decide which format to repeat.
+6. Tell the reviewer in three lines: what we learned, what changed, what to try next.
+
+## Details that cost rounds
+**Product fidelity**
+- AI redraws drift: check shape, details and size on every still and on video frames. Video models follow a reference still loosely (30% size changes happen).
+- A prompt saying "no text anywhere" also wipes your own sticker or label: name what must stay.
+
+**Continuity**
+- Jumps between takes hide under a cut on an action: cut contact to contact, or on the same pose.
+- Use a locked camera whenever the idea allows; it makes compositing, holds and repairs possible.
+
+**What to make next**
+- Repeat a format with new products about three times before inventing another, and post: without numbers you cannot tell which format works. Mix in real footage, which shows the true feel.
+
+**Cost and time**
+- Free queue first; it can vanish for a while and come back. Paid only inside the cap.
+- A repair shot beats a full redo. A code fix beats any generation.
+
+**Posting**
+- Turn on the platform's AI-content label; downloaded files carry no visible mark. AI-made product behaviour is not proof of the real product: keep it off product pages.
+
+## Toolbox (`scripts/`, Python 3 + Pillow + NumPy + ffmpeg; Swift tools need macOS)
+Look: `sheet.sh` contact sheets · `motion.py` energy vs reference · `press_frames.py` contact frames.
+Text: `sitefont.py` brand fonts via headless Chrome (`textmask.swift` without a browser) · `add_names.py` · `add_captions.py` · `add_lens_text.py` · `word_swap.py`.
+Repair: `lid_print.py` puts real artwork on a moving lid or panel · `impact_ramp.py` speed ramp, blur, shake, thump.
+Composite: `subject_mask.swift` product mask with macOS Vision.
+Finish: `add_endcard.py` logo and address on the brand background.
+Browser: `jimeng_page.js` upload and paste helpers for 即梦.
+Brand settings for all of these: `brand/brand.json` (`scripts/brand.py`).
