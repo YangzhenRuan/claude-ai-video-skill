@@ -22,7 +22,7 @@ FILES="SKILL.md ONBOARDING.md LICENSE references scripts brand.example"
 sig() { (cd "$TARGET" && find $FILES -type f ! -path '*__pycache__*' 2>/dev/null | sort | xargs shasum 2>/dev/null) ; }
 CHANGED=""
 if [ -f "$TARGET/.installed" ]; then
-  CHANGED="$(diff <(sig) "$TARGET/.installed" | grep '^<' | awk '{print $3}' | cut -d/ -f1 | sort -u | tr '\n' ' ')"
+  CHANGED="$(diff <(sig) "$TARGET/.installed" | grep '^<' | awk '{print $3}' | cut -d/ -f1 | sort -u | tr '\n' ' ' || true)"   # no local edits: grep finds nothing
 else
   for f in $FILES; do [ -e "$TARGET/$f" ] && CHANGED="$CHANGED $f"; done
 fi
