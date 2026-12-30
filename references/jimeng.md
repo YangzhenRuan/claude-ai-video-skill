@@ -18,6 +18,7 @@ Seen December 2026; prices and layout change, so always read the page. Most trap
 - 「+」 sometimes needs a second click, and 「0积分畅用」 can switch itself off. After either, look before you press submit.
 - 全能参考 follows a still loosely: a product came out about 30% larger than in its still.
 - Downloads say 60 fps but hold 24 real frames a second. Run `fps=24` first, or cut points and overlays drift.
+- In a fast move, every 4th frame can be a blend of two (double letters, ghost edges). Show the frame before it instead; check the move frame by frame.
 - If the page goes blank after a reload, click the conversation in the left sidebar; the jobs are still there.
 - Downloading originals: open an image, then 下载 at the top right of the viewer; the up/down arrows step to the previous/next job, the two thumbnails pick image 1 or 2. Chrome silently blocks downloads after about 6 from one tab: open a new tab and carry on. The page's preview `<img>` is only 608 px wide, so never save that instead.
 - Chrome puts the 即梦 tab to sleep after a few minutes (zero size, clicks lost). Open a new tab, navigate, and use 「重新编辑」 on the job to get its prompt and images back.

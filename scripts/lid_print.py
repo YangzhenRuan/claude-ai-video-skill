@@ -8,7 +8,8 @@ spec.json, with frame numbers counted at 24 fps from 1 and all points in pixels 
             "panel": [[96,773],[282,739],[339,857],[140,899]],   panel corners in ref: top left, top right, bottom right, bottom left
             "points": [[341,206,203,777], ...],                  4 or more pairs: x, y in the artwork, then where that spot belongs in ref
             "locked": true,                     camera and box stand still (smoother); leave out if either moves
-            "ink": [0.3, 0.35, 0.4]}]}          optional print colour / card colour, for a blank lid; otherwise taken from the old ink
+            "ink": [0.3, 0.35, 0.4],            optional print colour / card colour, for a blank lid; otherwise taken from the old ink
+            "reach": 25}]}                      optional, px (default 13): how far past our print old ink is erased; raise it if bits of the AI's letters stay beside ours
 Easy points: hat top, both hat sides, foot of the first and last letter. They only need to be within about 5 px; the old ink pulls them into place.
 Limits: hands, tape or glare over the panel are painted over, so end the shot before a hand touches the lid. For a lid that is lifted
 through a window, track key points by eye every 2-3 frames and mask the hand instead."""
@@ -126,11 +127,11 @@ def place(folder, art, off, s):
     return H, np.array(ink), match, far
 
 def render(job):
-    src, dst, i, art, H, before, after, ink = job; im = Image.open(f'{src}/{i:04d}.png').convert('RGB')
+    src, dst, i, art, H, before, after, ink, reach = job; im = Image.open(f'{src}/{i:04d}.png').convert('RGB')
     if H is None: im.save(f'{dst}/{i:04d}.png', compress_level=1); return
     F = np.asarray(im, dtype=np.float32).copy(); x0, y0, x1, y1 = window(H, F.shape); f = F[y0:y1, x0:x1]; hw = f.shape[:2]; T = shift(-x0, -y0); D = old_ink(f)
     Y, X = np.mgrid[0:hw[0], 0:hw[1]]; u, v = ap(np.linalg.inv(T @ H), X, Y); zone = blur(((u > -.06) & (u < 1.06) & (v > -.035) & (v < 1.05)).astype(np.float32), 1.5)
-    near = blur(grow(stamp(art, T @ H, hw) > .1, 13), 1.2); m = blur(grow(D > .045, 5), .8) * zone * near               # what to erase
+    near = blur(grow(stamp(art, T @ H, hw) > .1, reach), 1.2); m = blur(grow(D > .045, 5), .8) * zone * near               # what to erase
     keep = (zone * (D < .045) * (m < .05)).astype(np.float32)[..., None]; n1, n2 = blur(keep, 4), blur(keep, 12); b1, b2 = blur(f * keep, 4) / (n1 + 1e-4), blur(f * keep, 12) / (n2 + 1e-4)
     w = np.clip(n1 / .15, 0, 1); card = b1 * w + b2 * (1 - w) + blur(np.random.default_rng(i).normal(0, 1, hw), .6)[..., None] * 2; m = (m * np.clip(n2[..., 0] / .03, 0, 1))[..., None]
     speed = max(np.hypot(*(np.array(ap(z, .5, .5)) - np.array(ap(H, .5, .5)))) for z in (before, after)); n = max(1, int(np.ceil(speed * .65)) | 1); a = 0
@@ -164,8 +165,8 @@ def main():
                 if not got[k]: continue
                 weak = [f for f, (_, e) in sorted(got[k].items()) if e < .8]; print(f'shot {k + 1}: followed {len(got[k])} frames' + (f', LOOK AT THESE, weak match: {weak}' if weak else ', all solid'))
                 rel = np.linalg.inv(homog(UNIT, s['panel'])) @ H; d = {f: h @ rel for f, (h, _) in got[k].items()}; d = d if still else smooth(d, 2 if s.get('locked') else .6)
-                for f, h in d.items(): where[f] = (h, d.get(f - 1, h), d.get(f + 1, h), ink)
-            list(ex.map(render, [(a, b, i, art, *where.get(i, (None,) * 4)) for i in ([still] if still else range(1, total + 1))], chunksize=1 if still else 8))
+                for f, h in d.items(): where[f] = (h, d.get(f - 1, h), d.get(f + 1, h), ink, s.get('reach', 13) | 1)
+            list(ex.map(render, [(a, b, i, art, *where.get(i, (None,) * 5)) for i in ([still] if still else range(1, total + 1))], chunksize=1 if still else 8))
         if still:
             box = tuple(int(z) for z in window(where[still][0], Image.open(f'{a}/{still:04d}.png').size[::-1])); pics = [Image.open(f'{d}/{still:04d}.png').convert('RGB').crop(box) for d in (a, b)]; w, h = pics[0].size; z = Image.new('RGB', (w * 6 + 20, h * 3), 'white')
             for k, p in enumerate(pics): z.paste(p.resize((w * 3, h * 3), Image.LANCZOS), (k * (w * 3 + 20), 0))

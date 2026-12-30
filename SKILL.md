@@ -57,13 +57,13 @@ Contact sheets show shapes, not timing or energy. Measure:
 - **Timing**: cuts on a tap, press or beat land on the contact frame: `scripts/press_frames.py`, then check on a strip of crops. Sound hits go on the same frame. Cut times picked by eye miss the beat.
 - **Energy**: `scripts/motion.py <reference> <ours>`; the climax must be the most moving moment; no cut may leave the place or repeat an action. A weak hit: `scripts/impact_ramp.py`.
 - **Alignment**: stills and plates from one generation still shift a few pixels; register them (phase correlation) before compositing or differencing.
-- **Loudness**: about -14 LUFS, set by measurement. You cannot hear the clip: say so, and have the reviewer listen.
+- **Loudness**: about -14 LUFS, set by measurement (`scripts/loudness.py`; one loudnorm pass lands short on peaky sound). You cannot hear the clip: say so, and have the reviewer listen.
 
 ### 7. Check before the reviewer sees it
 - [ ] A stranger can tell what happens and why from the pictures; the hook starts by about 1 s, reads with the sound off, and the ending answers it
 - [ ] Every product: right count, shape, details, real-size ratio, packaging as agreed
 - [ ] Light: composited things carry the scene's light and their own shadow; nothing floats
-- [ ] Physics: cause and direction of any hit, fall or throw visible in frame; nothing between a flying thing and the lens
+- [ ] Physics: cause and direction of any hit, fall or throw visible in frame; nothing between a flying thing and the lens; lids and doors turn on their hinge and nothing grows or bends in a fast move (look at every frame of it: an 8 fps sheet hides a 0.3 s morph)
 - [ ] Brand name and logo: zoom on every lid, sticker, seal, every 5th frame where it moves; misspelled or broken is a must-fix
 - [ ] Text: brand fonts, large, next to what it names, readable at phone size; the AI wrote none of it
 - [ ] Cuts and sound on measured frames; motion check passed
@@ -108,8 +108,8 @@ A private page with the clip in it (local paths are not visible to them), update
 ## Toolbox (`scripts/`, Python 3 + Pillow + NumPy + ffmpeg; Swift tools need macOS)
 Look: `sheet.sh` contact sheets · `motion.py` energy vs reference · `press_frames.py` contact frames.
 Text: `sitefont.py` brand fonts via headless Chrome (`textmask.swift` without a browser) · `add_names.py` · `add_captions.py` · `add_lens_text.py` · `word_swap.py`.
-Repair: `lid_print.py` puts real artwork on a moving lid or panel · `impact_ramp.py` speed ramp, blur, shake, thump.
+Repair: `lid_print.py` puts real artwork on a moving lid or panel · `hinge_redraw.py` redraws a lid closing on its hinge where the AI slid or bent it · `impact_ramp.py` speed ramp, blur, shake, thump.
 Composite: `subject_mask.swift` product mask with macOS Vision.
-Finish: `add_endcard.py` logo and address on the brand background.
+Finish: `add_endcard.py` logo and address on the brand background · `loudness.py` sets the loudness by measurement.
 Browser: `jimeng_page.js` upload and paste helpers for 即梦.
 Brand settings for all of these: `brand/brand.json` (`scripts/brand.py`).
