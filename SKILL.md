@@ -28,16 +28,20 @@ The more that sits in the code layer, the cheaper each round. Clips built as pla
 - Name the one odd thing the idea hangs on, and keep it odd in your version.
 - Fit check: write why a viewer understands the reference (what its object or action means to everyone) and whether your product carries that meaning. A famous-brand shopping bag is wanted on sight; a food-shaped toy on a seat reads as someone's lunch. If the meaning does not carry over, change the object's role or pick another reference before making anything.
 - A remake keeps every beat of the reference in order and swaps only the person and the product. Improvements are options shown beside the faithful version, never quiet replacements.
+- Does the clip need a video model at all? If the camera is locked and every beat is only a swap, a cut or a light change, make it from stills plus code: no queue, no drift, every change free. Three clips made this way were all approved, the last two at first view and made together in about 20 minutes. A hand that only points or taps can be one still pose moved in code.
 - Decide per element: AI layer or code layer. Write the split down; it decides the plan. Copy its beats, never its people, footage or brand.
 
 ### 2. Ask once
 One message, only what is unknown, each with a recommended answer: products, setting, face or no face, packaging, names/captions, credit cap, whether downloads are approved. Defaults come from `brand/brand.md`.
+If the reviewer says to deliver without review, skip the asking, not the gates: do every check below yourself, and say in the delivery what you added to the reference and what you could not check.
 
 ### 3. Lock the look on stills (the cheapest gate)
 - A still costs little and takes minutes; a video costs a queue wait and real credits. Fix person, light, layout, product shape and text placement here. Show one still with the person before making the rest, and no video before the reviewer has seen it.
 - Use real product photos as references. Change one thing at a time: base still as image 1, product photo as image 2, "change only one thing" plus everything that must stay.
 - Products in a lit scene: pasted studio cut-outs look flat and float. Have the tool draw each product into the approved plate's light, then cut it out (`scripts/subject_mask.swift`) and take its shadow as still ÷ plate brightness.
-- Mock the on-screen text on a still; "too small" and "wrong place" get caught for free there.
+- Two states of one scene (lamp on and off, with and without the hand): make one still, then have the tool edit that same still with one named change. Such pairs can line up within 0.3 px, and then every state between them is code: dark + mask × (lit − dark), or the hand and its shadow from still ÷ empty plate. To cut a hand off paper use the red/blue ratio; plain difference also takes the shaded paper.
+- Ask for blank labels and put the real artwork on in code (`scripts/art_on_blank.py`).
+- Mock the on-screen text on a still, first the frame with the most on it (all names at once); "too small" and "wrong place" get caught for free there.
 
 ### 4. Generate, in an order that hides waiting
 - Show the prompt and the hook card; wait for a go unless already given. Spend only inside the credit cap; read the price right before clicking. Never cancel a job you did not start.
@@ -54,9 +58,9 @@ One message, only what is unknown, each with a recommended answer: products, set
 
 ### 6. Measure, do not eyeball
 Contact sheets show shapes, not timing or energy. Measure:
-- **Timing**: cuts on a tap, press or beat land on the contact frame: `scripts/press_frames.py`, then check on a strip of crops. Sound hits go on the same frame. Cut times picked by eye miss the beat.
+- **Timing**: cuts on a tap, press or beat land on the contact frame: `scripts/press_frames.py`, then check on a strip of crops. Sound hits go on the same frame. Cut times picked by eye miss the beat. For original music keep all times in one file on a beat grid (120 bpm = 15 frames at 30 fps) that picture and sound both import (`scripts/soundkit.py`). Whatever causes a cut rests, then moves in the last 0.15 s before it; moving all the way through makes the cut look late.
 - **Energy**: `scripts/motion.py <reference> <ours>`; the climax must be the most moving moment; no cut may leave the place or repeat an action. A weak hit: `scripts/impact_ramp.py`.
-- **Alignment**: stills and plates from one generation still shift a few pixels; register them (phase correlation) before compositing or differencing.
+- **Alignment**: measure the shift between stills or plates (phase correlation) before compositing or differencing. Separate generations are a few pixels off and need registering; a one-change edit is often exact.
 - **Loudness**: about -14 LUFS, set by measurement (`scripts/loudness.py`; one loudnorm pass lands short on peaky sound). You cannot hear the clip: say so, and have the reviewer listen.
 
 ### 7. Check before the reviewer sees it
@@ -109,7 +113,8 @@ A private page with the clip in it (local paths are not visible to them), update
 Look: `sheet.sh` contact sheets · `motion.py` energy vs reference · `press_frames.py` contact frames.
 Text: `sitefont.py` brand fonts via headless Chrome (`textmask.swift` without a browser) · `add_names.py` · `add_captions.py` · `add_lens_text.py` · `word_swap.py`.
 Repair: `lid_print.py` puts real artwork on a moving lid or panel · `hinge_redraw.py` redraws a lid closing on its hinge where the AI slid or bent it · `impact_ramp.py` speed ramp, blur, shake, thump.
-Composite: `subject_mask.swift` product mask with macOS Vision.
+Composite: `subject_mask.swift` product mask with macOS Vision · `art_on_blank.py` real artwork on a blank label in a still (needs OpenCV).
+Sound: `soundkit.py` original music, clicks and taps on the cut times (needs a soundfont; see its header).
 Finish: `add_endcard.py` logo and address on the brand background · `loudness.py` sets the loudness by measurement.
 Browser: `jimeng_page.js` upload and paste helpers for 即梦.
 Brand settings for all of these: `brand/brand.json` (`scripts/brand.py`).
