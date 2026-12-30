@@ -26,7 +26,9 @@ The more that sits in the code layer, the cheaper each round. Clips built as pla
 - Contact sheets: `scripts/sheet.sh <video> <out.jpg> [start] [seconds] [fps]`, whole clip at 2 fps, key moments at 5 fps or more. If a link cannot be read, ask for a screen recording.
 - Write a shot list: camera (locked or moving), what moves, what changes per beat, where text sits, timing of each beat, the hook in the first 2 s and the payoff at the end (`hooks.md`).
 - Name the one odd thing the idea hangs on, and keep it odd in your version.
-- Decide per element: AI layer or code layer. Write the split down; it decides the plan. Copy structure, never the reference's people, shots or brand.
+- Fit check: write why a viewer understands the reference (what its object or action means to everyone) and whether your product carries that meaning. A famous-brand shopping bag is wanted on sight; a food-shaped toy on a seat reads as someone's lunch. If the meaning does not carry over, change the object's role or pick another reference before making anything.
+- A remake keeps every beat of the reference in order and swaps only the person and the product. Improvements are options shown beside the faithful version, never quiet replacements.
+- Decide per element: AI layer or code layer. Write the split down; it decides the plan. Copy its beats, never its people, footage or brand.
 
 ### 2. Ask once
 One message, only what is unknown, each with a recommended answer: products, setting, face or no face, packaging, names/captions, credit cap, whether downloads are approved. Defaults come from `brand/brand.md`.
@@ -42,6 +44,7 @@ One message, only what is unknown, each with a recommended answer: products, set
 - Free queues often run one job per account, shared with other sessions. Submit the job that blocks the most work first (usually the video, as soon as its plate is approved), and make stills, code and tests while it runs.
 - Download originals early, never page previews. Keep raw files untouched in `dl/`.
 - One bad shot in a good clip: redo only that shot, not the whole clip.
+- For a shot-for-shot remake the reference clip can go in as the tool's video reference: crop off its captions and watermarks first. Its logos and lettering leak onto your labels, so check every label.
 
 ### 5. Build the clip as a script, not by hand
 - One folder per clip (location in `brand/brand.md`): `dl/` raw, `stills/`, `tools/` code, `work/` scratch, `page/` review page, `status.md` log (decisions, the reviewer's words, what is next).
@@ -57,7 +60,7 @@ Contact sheets show shapes, not timing or energy. Measure:
 - **Loudness**: about -14 LUFS, set by measurement. You cannot hear the clip: say so, and have the reviewer listen.
 
 ### 7. Check before the reviewer sees it
-- [ ] Hook starts by about 1 s, reads with the sound off, and the ending answers it
+- [ ] A stranger can tell what happens and why from the pictures; the hook starts by about 1 s, reads with the sound off, and the ending answers it
 - [ ] Every product: right count, shape, details, real-size ratio, packaging as agreed
 - [ ] Light: composited things carry the scene's light and their own shadow; nothing floats
 - [ ] Physics: cause and direction of any hit, fall or throw visible in frame; nothing between a flying thing and the lens
@@ -85,8 +88,12 @@ A private page with the clip in it (local paths are not visible to them), update
 - A prompt saying "no text anywhere" also wipes your own sticker or label: name what must stay.
 
 **Continuity**
-- Jumps between takes hide under a cut on an action: cut contact to contact, or on the same pose.
+- Jumps between takes hide under a cut on an action (contact to contact) or a change of framing. A join at the same framing on a held moment shows every drift, face or background, as a glitch.
+- Shots from different generations differ in colour and sharpness: give the whole clip one grade and grain in code (unverified).
 - Use a locked camera whenever the idea allows; it makes compositing, holds and repairs possible.
+
+**When the feedback is about meaning**
+- "Makes no sense" or "weird" is not fixed by captions or extra shots. Go back to step 1 with two or three other ideas on stills; after two rounds on the same problem, offer to drop the clip.
 
 **What to make next**
 - Repeat a format with new products about three times before inventing another, and post: without numbers you cannot tell which format works. Mix in real footage, which shows the true feel.
