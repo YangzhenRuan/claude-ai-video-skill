@@ -28,7 +28,8 @@ The more that sits in the code layer, the cheaper each round. Clips built as pla
 - Name the one odd thing the idea hangs on, and keep it odd in your version.
 - Fit check: write why a viewer understands the reference (what its object or action means to everyone) and whether your product carries that meaning. A famous-brand shopping bag is wanted on sight; a food-shaped toy on a seat reads as someone's lunch. If the meaning does not carry over, change the object's role or pick another reference before making anything.
 - A remake keeps every beat of the reference in order and swaps only the person and the product. Improvements are options shown beside the faithful version, never quiet replacements.
-- Does the clip need a video model at all? If the camera is locked and every beat is only a swap, a cut or a light change, make it from stills plus code: no queue, no drift, every change free. Three clips made this way were all approved, the last two at first view and made together in about 20 minutes. A hand that only points or taps can be one still pose moved in code.
+- Does the clip need a video model at all? If the camera is locked and every beat is only a swap, a cut or a light change, make it from stills plus code: no queue, no drift, every change free. Three clips made this way were all approved, the last two at first view and made together in about 20 minutes. A hand that comes in from the frame edge and only points or taps can be one still pose moved in code.
+- A person on screen is one piece: never cut a visible person's hand, arm or head into its own layer, not even for a depth effect. The moment it moves it slides off the body and reads as severed. If a person must move inside a coded scene (a photo, a screen, a card), put a short whole-frame video there and let code move only the frame around it.
 - Decide per element: AI layer or code layer. Write the split down; it decides the plan. Copy its beats, never its people, footage or brand.
 
 ### 2. Ask once
@@ -46,6 +47,7 @@ If the reviewer says to deliver without review, skip the asking, not the gates: 
 ### 4. Generate, in an order that hides waiting
 - Show the prompt and the hook card; wait for a go unless already given. Spend only inside the credit cap; read the price right before clicking. Never cancel a job you did not start.
 - Free queues often run one job per account, shared with other sessions. Submit the job that blocks the most work first (usually the video, as soon as its plate is approved), and make stills, code and tests while it runs.
+- Several jobs in a one-at-a-time queue add up. Before the first one, tell the reviewer jobs × wait and the paid price for the same jobs, and let them choose then, not halfway.
 - Download originals early, never page previews. Keep raw files untouched in `dl/`.
 - One bad shot in a good clip: redo only that shot, not the whole clip.
 - For a shot-for-shot remake the reference clip can go in as the tool's video reference: crop off its captions and watermarks first. Its logos and lettering leak onto your labels, so check every label.
@@ -67,7 +69,7 @@ Contact sheets show shapes, not timing or energy. Measure:
 - [ ] A stranger can tell what happens and why from the pictures; the hook starts by about 1 s, reads with the sound off, and the ending answers it
 - [ ] Every product: right count, shape, details, real-size ratio, packaging as agreed
 - [ ] Light: composited things carry the scene's light and their own shadow; nothing floats
-- [ ] Physics: cause and direction of any hit, fall or throw visible in frame; nothing between a flying thing and the lens; lids and doors turn on their hinge and nothing grows or bends in a fast move (look at every frame of it: an 8 fps sheet hides a 0.3 s morph)
+- [ ] Physics: cause and direction of any hit, fall or throw visible in frame; nothing between a flying thing and the lens; every hand joins an arm and a body from the first frame it shows; lids and doors turn on their hinge and nothing grows or bends in a fast move (look at every frame of it: an 8 fps sheet hides a 0.3 s morph)
 - [ ] Brand name and logo: zoom on every lid, sticker, seal, every 5th frame where it moves; misspelled or broken is a must-fix
 - [ ] Text: brand fonts, large, next to what it names, readable at phone size; the AI wrote none of it
 - [ ] Cuts and sound on measured frames; motion check passed
@@ -112,7 +114,7 @@ A private page with the clip in it (local paths are not visible to them), update
 ## Toolbox (`scripts/`, Python 3 + Pillow + NumPy + ffmpeg; Swift tools need macOS)
 Look: `sheet.sh` contact sheets · `motion.py` energy vs reference · `press_frames.py` contact frames.
 Text: `sitefont.py` brand fonts via headless Chrome (`textmask.swift` without a browser) · `add_names.py` · `add_captions.py` · `add_lens_text.py` · `word_swap.py`.
-Repair: `lid_print.py` puts real artwork on a moving lid or panel · `hinge_redraw.py` redraws a lid closing on its hinge where the AI slid or bent it · `impact_ramp.py` speed ramp, blur, shake, thump.
+Repair: `lid_print.py` puts real artwork on a moving lid or panel · `label_track.py` the same for an oval or round sticker on a moving bag or cup (needs OpenCV) · `hinge_redraw.py` redraws a lid closing on its hinge where the AI slid or bent it · `impact_ramp.py` speed ramp, blur, shake, thump.
 Composite: `subject_mask.swift` product mask with macOS Vision · `art_on_blank.py` real artwork on a blank label in a still (needs OpenCV).
 Sound: `soundkit.py` original music, clicks and taps on the cut times (needs a soundfont; see its header).
 Finish: `add_endcard.py` logo and address on the brand background · `loudness.py` sets the loudness by measurement.

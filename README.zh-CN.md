@@ -20,7 +20,7 @@ AI 视频擅长必须看起来真实的东西：人、光、撞击、捏压。�
 | `ONBOARDING.md` | 首次使用的问答，生成你自己的私有品牌档案 `brand/`（规则、字体、logo、默认值） |
 | `references/hooks.md` | 观众为什么停下来看：有研究依据的钩子类型，以及每条视频都要填的钩子卡（中英） |
 | `references/jimeng.md` | 即梦 / Seedance 网页版的实战笔记：免费队列、价格、上传、原图和预览图的区别 |
-| `scripts/` | Python / ffmpeg / Swift 工具：缩略图拼图、动作强度对比、按压和节拍帧检测、品牌字体文字、产品名和字幕、片尾、盒盖上的字修复、撞击变速、macOS Vision 抠图 |
+| `scripts/` | Python / ffmpeg / Swift 工具：缩略图拼图、动作强度对比、按压和节拍帧检测、品牌字体文字、产品名和字幕、片尾、盒盖上的字修复、移动贴纸换真图、撞击变速、macOS Vision 抠图 |
 | `brand.example/` | 品牌档案模板 |
 
 ## 安装

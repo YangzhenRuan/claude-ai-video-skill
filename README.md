@@ -20,7 +20,7 @@ Changes in the code layer cost 0 credits and seconds. In practice, clips built t
 | `ONBOARDING.md` | First-run interview that creates your private `brand/` profile (rules, fonts, logo, defaults) |
 | `references/hooks.md` | Why viewers stop scrolling: research-backed hook types and a hook card to fill per clip (EN/中文) |
 | `references/jimeng.md` | Hard-won browser notes for 即梦 / Seedance (free queue, prices, uploads, originals vs previews) |
-| `scripts/` | Python/ffmpeg/Swift tools: contact sheets, motion-energy comparison, press/beat frame detection, brand-font text rendering, product names and captions, end card, logo-on-lid repair, artwork on blank labels, original music and clicks on the beat grid, impact speed ramps, macOS Vision product masks |
+| `scripts/` | Python/ffmpeg/Swift tools: contact sheets, motion-energy comparison, press/beat frame detection, brand-font text rendering, product names and captions, end card, logo-on-lid repair, artwork on moving stickers, artwork on blank labels, original music and clicks on the beat grid, impact speed ramps, macOS Vision product masks |
 | `brand.example/` | Template for the brand profile |
 
 ## Install
