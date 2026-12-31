@@ -29,6 +29,7 @@ The more that sits in the code layer, the cheaper each round. Clips built as pla
 - Fit check: write why a viewer understands the reference (what its object or action means to everyone) and whether your product carries that meaning. A famous-brand shopping bag is wanted on sight; a food-shaped toy on a seat reads as someone's lunch. If the meaning does not carry over, change the object's role or pick another reference before making anything.
 - A remake keeps every beat of the reference in order and swaps only the person and the product. Improvements are options shown beside the faithful version, never quiet replacements.
 - Does the clip need a video model at all? If the camera is locked and every beat is only a swap, a cut or a light change, make it from stills plus code: no queue, no drift, every change free. Three clips made this way were all approved, the last two at first view and made together in about 20 minutes. A hand that comes in from the frame edge and only points or taps can be one still pose moved in code.
+- A deformation is not a swap: a squeeze, pour, tear or melt seen close up needs one continuous take, filmed or generated. Stills cut together read as fake however good each one is. Look first for a take already approved in an earlier clip; reusing it costs nothing.
 - A person on screen is one piece: never cut a visible person's hand, arm or head into its own layer, not even for a depth effect. The moment it moves it slides off the body and reads as severed. If a person must move inside a coded scene (a photo, a screen, a card), put a short whole-frame video there and let code move only the frame around it.
 - Decide per element: AI layer or code layer. Write the split down; it decides the plan. Copy its beats, never its people, footage or brand.
 
@@ -38,7 +39,7 @@ If the reviewer says to deliver without review, skip the asking, not the gates: 
 
 ### 3. Lock the look on stills (the cheapest gate)
 - A still costs little and takes minutes; a video costs a queue wait and real credits. Fix person, light, layout, product shape and text placement here. Show one still with the person before making the rest, and no video before the reviewer has seen it.
-- Use real product photos as references. Change one thing at a time: base still as image 1, product photo as image 2, "change only one thing" plus everything that must stay.
+- Use real product photos as references. Change one thing at a time: base still as image 1, product photo as image 2, "change only one thing" plus everything that must stay. Put the first still beside the real photo at the same size and compare the material (shine, softness, grain, how much light comes through), not only the shape: with a wrong material, every later fix to the motion still looks fake.
 - Products in a lit scene: pasted studio cut-outs look flat and float. Have the tool draw each product into the approved plate's light, then cut it out (`scripts/subject_mask.swift`) and take its shadow as still ÷ plate brightness.
 - Two states of one scene (lamp on and off, with and without the hand): make one still, then have the tool edit that same still with one named change. Such pairs can line up within 0.3 px, and then every state between them is code: dark + mask × (lit − dark), or the hand and its shadow from still ÷ empty plate. To cut a hand off paper use the red/blue ratio; plain difference also takes the shaded paper.
 - Ask for blank labels and put the real artwork on in code (`scripts/art_on_blank.py`).
@@ -61,13 +62,13 @@ If the reviewer says to deliver without review, skip the asking, not the gates: 
 ### 6. Measure, do not eyeball
 Contact sheets show shapes, not timing or energy. Measure:
 - **Timing**: cuts on a tap, press or beat land on the contact frame: `scripts/press_frames.py`, then check on a strip of crops. Sound hits go on the same frame. Cut times picked by eye miss the beat. For original music keep all times in one file on a beat grid (120 bpm = 15 frames at 30 fps) that picture and sound both import (`scripts/soundkit.py`). Whatever causes a cut rests, then moves in the last 0.15 s before it; moving all the way through makes the cut look late.
-- **Energy**: `scripts/motion.py <reference> <ours>`; the climax must be the most moving moment; no cut may leave the place or repeat an action. A weak hit: `scripts/impact_ramp.py`.
+- **Energy**: `scripts/motion.py <reference> <ours>`; the climax must be the most moving moment; no cut may leave the place or repeat an action. A weak hit: `scripts/impact_ramp.py`. Run it on the product part alone too. It measures movement, not realism: a jumpy fake squeeze scores high.
 - **Alignment**: measure the shift between stills or plates (phase correlation) before compositing or differencing. Separate generations are a few pixels off and need registering; a one-change edit is often exact.
 - **Loudness**: about -14 LUFS, set by measurement (`scripts/loudness.py`; one loudnorm pass lands short on peaky sound). You cannot hear the clip: say so, and have the reviewer listen.
 
 ### 7. Check before the reviewer sees it
 - [ ] A stranger can tell what happens and why from the pictures; the hook starts by about 1 s, reads with the sound off, and the ending answers it
-- [ ] Every product: right count, shape, details, real-size ratio, packaging as agreed
+- [ ] Every product: right count, shape, material (beside the real photo), details, real-size ratio, packaging as agreed
 - [ ] Light: composited things carry the scene's light and their own shadow; nothing floats
 - [ ] Physics: cause and direction of any hit, fall or throw visible in frame; nothing between a flying thing and the lens; every hand joins an arm and a body from the first frame it shows; lids and doors turn on their hinge and nothing grows or bends in a fast move (look at every frame of it: an 8 fps sheet hides a 0.3 s morph)
 - [ ] Brand name and logo: zoom on every lid, sticker, seal, every 5th frame where it moves; misspelled or broken is a must-fix
@@ -98,8 +99,9 @@ A private page with the clip in it (local paths are not visible to them), update
 - Shots from different generations differ in colour and sharpness: give the whole clip one grade and grain in code (unverified).
 - Use a locked camera whenever the idea allows; it makes compositing, holds and repairs possible.
 
-**When the feedback is about meaning**
+**When the feedback is about meaning or realism**
 - "Makes no sense" or "weird" is not fixed by captions or extra shots. Go back to step 1 with two or three other ideas on stills; after two rounds on the same problem, offer to drop the clip.
+- "Not real" twice on the same part: stop adjusting what you changed last and check what all the rounds share: the material, the subject or the method.
 
 **What to make next**
 - Repeat a format with new products about three times before inventing another, and post: without numbers you cannot tell which format works. Mix in real footage, which shows the true feel.
