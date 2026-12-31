@@ -1,0 +1,9 @@
+{
+ "tags": ["yourproduct", "yourproductasmr", "handmadeyourthing", "packanorderwithme", "smallbusinesspackaging"],
+ "topic": "your|product|words|pack|order|small.?business",
+ "youtube": [],
+ "tiktok": [],
+ "skip": [],
+ "ytdlp": "yt-dlp",
+ "check_top": 70
+}

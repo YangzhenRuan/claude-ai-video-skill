@@ -2,3 +2,16 @@ brand/
 __pycache__/
 *.pyc
 .DS_Store
+
+# daily/: your own settings, rules, feedback and results stay private
+daily/settings.sh
+daily/config.json
+daily/rules.md
+daily/log.md
+daily/redo.md
+daily/for-skill.md
+daily/learned.json
+daily/seen.json
+daily/feedback/
+daily/history/
+daily/runs/

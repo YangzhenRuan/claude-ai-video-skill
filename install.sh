@@ -17,7 +17,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 mkdir -p "$TARGET"
-FILES="SKILL.md ONBOARDING.md LICENSE references scripts brand.example"
+FILES="SKILL.md METHOD.md METHOD.zh-CN.md ONBOARDING.md LICENSE references scripts brand.example"
 # keep local edits that would be overwritten (anything changed since the last install)
 sig() { (cd "$TARGET" && find $FILES -type f ! -path '*__pycache__*' 2>/dev/null | sort | xargs shasum 2>/dev/null) ; }
 CHANGED=""

@@ -22,6 +22,9 @@ So split every clip into two layers before making anything:
 The more that sits in the code layer, the cheaper each round. Clips built as plate + code went through many rounds for free; clips that were all AI paid for whole new videos to fix one detail.
 
 ## Flow
+### 0. No reference yet? Find one
+`METHOD.md` has the way to find and judge one: small accounts where a clip got at least 5 times the usual views, the five-line breakdown (hook, beats, odd thing, payoff, reason to share) and the three gates (new, clear, doable). Compare with `brand/formats.md`: an old structure with another product is a repeat. For clips every day without anyone watching, set up the loop in `daily/` of the public repo (`daily/ONBOARDING.md`).
+
 ### 1. Break the reference down (no generation yet)
 - Contact sheets: `scripts/sheet.sh <video> <out.jpg> [start] [seconds] [fps]`, whole clip at 2 fps, key moments at 5 fps or more. If a link cannot be read, ask for a screen recording.
 - Write a shot list: camera (locked or moving), what moves, what changes per beat, where text sits, timing of each beat, the hook in the first 2 s and the payoff at the end (`hooks.md`).
@@ -104,7 +107,7 @@ A private page with the clip in it (local paths are not visible to them), update
 - "Not real" twice on the same part: stop adjusting what you changed last and check what all the rounds share: the material, the subject or the method.
 
 **What to make next**
-- Repeat a format with new products about three times before inventing another, and post: without numbers you cannot tell which format works. Mix in real footage, which shows the true feel.
+- Ask the reviewer whether they want series or variety, and write it in `brand/brand.md`. Series: repeat a working format about three times with new products. Variety: every clip gets its own structure. Either way, post: without numbers you cannot tell which format works. Mix in real footage, which shows the true feel.
 
 **Cost and time**
 - Free queue first; it can vanish for a while and come back. Paid only inside the cap.
