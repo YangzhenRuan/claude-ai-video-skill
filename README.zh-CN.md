@@ -6,6 +6,16 @@
 
 免费开源的 [Claude Code](https://claude.com/claude-code) skill，其他支持 Agent Skill 的 AI 助手也能用。给小店和小品牌做**抖音、小红书、TikTok、Reels、YouTube Shorts 短视频**：从小号里找突然爆掉的拍法，拆出它为什么火，用自己的产品重做，从一条参考视频或一个点子做到带品牌的成片。画面可以只用静态图加代码，也可以用 **即梦 / Seedance**、可灵、Veo、Sora、Runway 等 AI 视频工具。每条做完都会复盘，下一条做得更好；也可以设成每天自动跑。
 
+<img src="assets/example.gif" width="280" align="right" alt="一勺一勺做冰淇淋，字幕说别吃，火柴点着樱桃梗，原来是蜡烛">
+
+**做出来是什么样**：右边这条就是[方法论](METHOD.zh-CN.md)里那个例子，一家虚构的香薰蜡烛店。只用了 11 张静态图和一个脚本，没有用视频模型，没有付费生成，配乐和音效也是代码写的。[带声音看](assets/example.mp4)。
+
+**一行命令安装，然后直接让 Claude 做片子：**
+```bash
+git clone https://github.com/YangzhenRuan/claude-ai-video-skill.git && ./claude-ai-video-skill/install.sh
+```
+在 Claude Code 里用 Claude Opus 5.5 和 Claude Opus 5.6 做过片子；这条样片用的是 Opus 5.6 和 Codex 出图。
+
 它不是提示词合集，而是一套**工程方法**：怎么拆一条视频，让每一轮修改都几乎不花钱；在哪里设便宜的关卡；生成要排队时怎么安排顺序；哪些东西要量、不靠眼睛看；还有一张 10 条的检查清单，把审片人会打回来的问题提前拦下。
 
 ## 先看方法

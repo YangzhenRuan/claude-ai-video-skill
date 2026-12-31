@@ -117,9 +117,9 @@ The shops and numbers here are made up, to show what each step looks like on pap
 4. Payoff: the "toast" goes into water and foams. It was soap
 5. Reason to share: people want a friend to fall for it too
 
-**3 Three gates**: you have never made a pretend-cooking clip; everyone knows ice cream, and a lit candle needs no explanation; table and ingredients can be stills and only the flame needs a short video, so it is doable.
+**3 Three gates**: you have never made a pretend-cooking clip; everyone knows ice cream, and a lit candle needs no explanation; table, ingredients and even the flame can be still pictures that code moves, so it is doable.
 
-**4 Make**: from above, a scoop, sauce, a cherry, clearly a dessert. Then a match comes in and lights it. Two captions: "Do not eat this." "It's a candle." The logic is "all steps right, a twist at the end". The toast, the table, the music and the footage of the other clip are not used.
+**4 Make**: from above, a scoop, sauce, a cherry, clearly a dessert. Then a match comes in and lights it. Two captions: "Do not eat this." "It's a candle." The logic is "all steps right, a twist at the end". The toast, the table, the music and the footage of the other clip are not used. [Watch the clip made from this example](assets/example.mp4).
 
 **5 Check**: failed the first time, a white edge around the cherry at second 6. Repaired, passed.
 

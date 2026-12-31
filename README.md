@@ -6,6 +6,16 @@ English | [简体中文](README.zh-CN.md)
 
 A free, open-source [Claude Code](https://claude.com/claude-code) skill (it also works in other assistants that support Agent Skills) for making **TikTok, Instagram Reels, YouTube Shorts, 小红书 and 抖音 videos** for a product or a small shop. It finds formats that went viral on small accounts, breaks down why they worked, and remakes the logic with your own product: from a reference clip or an idea to a finished, branded video. Pictures come from still images plus code, or from AI video generators such as **Seedance / 即梦 (Jimeng)**, Kling, Veo, Sora or Runway. Every clip ends with a retro that makes the next one better, and an optional daily loop does all of it on a schedule.
 
+<img src="assets/example.gif" width="280" align="right" alt="A sundae is built scoop by scoop, the caption says do not eat this, a match lights the cherry stem: it is a candle">
+
+**What it makes.** The clip on the right is the worked example from [METHOD.md](METHOD.md), for a made-up candle shop: eleven still pictures and one script, no video model, no paid generation, music and sounds written in code. [Watch it with sound](assets/example.mp4).
+
+**Install in one line, then ask Claude for a clip:**
+```bash
+git clone https://github.com/YangzhenRuan/claude-ai-video-skill.git && ./claude-ai-video-skill/install.sh
+```
+Built and used with Claude Opus 5.5 and Claude Opus 5.6 in Claude Code; the example was made with Opus 5.6 and Codex image generation.
+
 It is not a prompt collection. It is an **engineering workflow**: how to split a clip so feedback rounds cost nothing, where to put cheap gates, how to order jobs around slow generation queues, what to measure instead of eyeballing, and a 10-line checklist that catches what reviewers would otherwise send back.
 
 ## Start with the method
